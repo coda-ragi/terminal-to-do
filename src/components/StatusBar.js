@@ -9,10 +9,10 @@ export default function StatusBar() {
             paddingX={1}
         >
             <Text>
-                A Add   D Delete   Space Toggle
+                A Add   D Delete   Space Toggle   Tab Switch
             </Text>
 
-            <Text color="green">
+            <Text color="blue">
                 NORMAL
             </Text>
         </Box>

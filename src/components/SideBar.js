@@ -1,7 +1,15 @@
 import React from "react";
 import { Box, Text } from "ink";
 
-export default function Sidebar() {
+const ITEMS = [
+    "🏠 Dashboard",
+    "📝 Tasks",
+    "📅 Calendar",
+    "📖 Notes",
+    "⚙  Settings",
+];
+
+export default function Sidebar({ menuIndex = 0, isFocused = false }) {
     return (
         <Box
             flexDirection="column"
@@ -13,11 +21,11 @@ export default function Sidebar() {
                 MENU
             </Text>
 
-            <Text>🏠 Dashboard</Text>
-            <Text>📝 Tasks</Text>
-            <Text>📅 Calendar</Text>
-            <Text>📖 Notes</Text>
-            <Text>⚙ Settings</Text>
+            {ITEMS.map((label, i) => (
+                <Text key={label} inverse={isFocused && i === menuIndex} color={i === menuIndex ? "green" : undefined}>
+                    {label}
+                </Text>
+            ))}
         </Box>
     );
 }

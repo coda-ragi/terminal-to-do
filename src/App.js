@@ -2,13 +2,10 @@ import React, { useState } from "react";
 import { Box } from "ink";
 
 import Header from "./components/Header.js";
-import Divider from "./components/Divider.js";
 import TodoList from "./components/TodoList.js";
-import Footer from "./components/Footer.js";
-import Sidebar from "./components/Sidebar.js";
-import MainPanel from "./components/MainPanel.js";
+import Sidebar from "./components/SideBar.js";
+import MainPanel from "./components/MainBar.js";
 import StatusBar from "./components/StatusBar.js";
-
 import useKeyboard from "./hooks/useKeyboard.js";
 
 
@@ -22,20 +19,38 @@ export default function App() {
 
     const [selectedIndex, setSelectedIndex] = useState(0);
 
-    useKeyboard(selectedIndex, setSelectedIndex);
+    const menus = ["Dashboard", "Tasks", "Calendar", "Notes", "Settings"];
+    const [menuIndex, setMenuIndex] = useState(0);
+    const [focus, setFocus] = useState("tasks"); // 'tasks' or 'menu'
+    const [currentView, setCurrentView] = useState("Tasks");
+
+    useKeyboard(
+        focus,
+        setFocus,
+        menuIndex,
+        setMenuIndex,
+        selectedIndex,
+        setSelectedIndex,
+        menus.length,
+        tasks.length,
+        setCurrentView,
+        menus
+    );
 
     return (
-        <Box flexDirection="column" padding={10}>
+        <Box flexDirection="column" padding={1}>
 
     <Header />
 
     <Box>
 
-        <Sidebar />
+        <Sidebar menuIndex={menuIndex} isFocused={focus === "menu"} />
 
         <MainPanel
             tasks={tasks}
             selectedIndex={selectedIndex}
+            isFocused={focus === "tasks"}
+            currentView={currentView}
         />
 
     </Box>
